@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Prediction System - Information</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* Navigation Bar Styles */
+        nav {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 35px; /* Increased spacing between menu items */
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding-bottom: 5px;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #4CAF50;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #4CAF50;
+            border-radius: 2px;
+            transition: width 0.3s ease-in-out;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+
+        
+        /* Existing Styles */
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            margin-top: 70px; /* Add space for fixed navbar */
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        h1{
+            color: #ffffff;
+        }
+         h2, h3 {
+            color: #2E7D32; 
+        }
+        
+        .project-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+        
+        .reference-item {
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #4CAF50;
+            padding-left: 1rem;
+        }
+        
+        .footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        .button:hover {
+            background-color: #2E7D32;
+        }
+        
+        .team-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+        
+        .team-member {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f1f8e9;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .team-member h3 {
+            margin-top: 0;
+        }
+        
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .methodology-item {
+            background-color: #f1f8e9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .methodology-item h3 {
+            margin-top: 0;
+        }
+        
+        .doi-link {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .doi-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+            }
+            
+            .nav-links {
+                display: flex;
+                gap: 20px;
+            }
+            
+            .logo img {
+                height: 30px;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .nav-link::after {
+                bottom: -1px;
+                height: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <img src="Crop Yield Prediction.png" alt="Logo"> Crop <span>Yield prediction</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="http://127.0.0.1:5000" class="nav-link">Predict</a>
+            <a href="info.html" class="nav-link">Info</a>
+            <a href="References.html" class="nav-link">References</a>
+            <a href="#auth" class="nav-link" id="authLink">Login</a>
+        </div>
+    </nav>
+
+    <div class="header">
+        <h1>Crop Prediction System</h1>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>🌾 Project Information</h2>
+            <div class="project-info">
+                <div class="info-section">
+                    <h3>Project Title</h3>
+                    <p><strong>Crop Field Prediction Using Machine Learning</strong></p>
+                    
+                    <h3>Developed by</h3>
+                    <p>Yash Pawar, Abhinav Shingote, Sanket Sutar, Shreyas Chaudhari</p>
+                    <p>SY Computer Engineering, MITAOE</p>
+                    
+                    <h3>Under the Guidance of</h3>
+                    <p>Mr. Sandeep Shiravale Sir</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>🧠 Project Overview</h3>
+                    <p>This project aims to help farmers and agricultural planners by providing accurate crop suggestions based on soil type, temperature, rainfall, and other environmental factors. Using machine learning models, the system analyzes input data and predicts the most suitable crops for a given region in Maharashtra.</p>
+                </div>
+            </div>
+
+            <h3>🎯 Objectives</h3>
+            <ul>
+                <li>Recommend the most suitable crop to grow based on environmental data.</li>
+                <li>Improve agricultural productivity using data-driven approaches.</li>
+                <li>Provide an easy-to-use web interface for farmers, students, and researchers.</li>
+                <li>Support sustainable farming practices through informed decision-making.</li>
+                <li>Help optimize resource utilization in agriculture.</li>
+            </ul>
+
+            <h3>🔧 Tools and Technologies Used</h3>
+            <div class="methodology-grid">
+                <div class="methodology-item">
+                    <h3>Frontend</h3>
+                    <p>HTML, CSS, JavaScript</p>
+                </div>
+                <div class="methodology-item">
+                    <h3>Backend</h3>
+                    <p>Python (Flask Framework)</p>
+                </div>
+                <div class="methodology-item">
+                    <h3>Machine Learning</h3>
+                    <p>Scikit-learn, Pandas, NumPy</p>
+                </div>
+                <div class="methodology-item">
+                    <h3>Dataset</h3>
+                    <p>Maharashtra government and agriculture datasets</p>
+                </div>
+            </div>
+
+            <h3>📖 Research and Methodology</h3>
+            <p>The machine learning model was trained using historical crop production and climate data from various districts of Maharashtra. The project workflow included:</p>
+            <ol>
+                <li><strong>Data Collection:</strong> Gathered climate, soil, and crop yield data from reliable government sources.</li>
+                <li><strong>Data Preprocessing:</strong> Cleaned and prepared the dataset for machine learning analysis.</li>
+                <li><strong>Model Training:</strong> Various algorithms such as Decision Tree, Random Forest, and Support Vector Machine were tested.</li>
+                <li><strong>Model Evaluation:</strong> Performance metrics like accuracy, precision, and recall were used to select the best model.</li>
+                <li><strong>Deployment:</strong> The final model was integrated into a user-friendly web application.</li>
+            </ol>
+            <p>The final deployed model was selected based on performance accuracy and interpretability, making it suitable for practical agricultural applications. IEEE research papers were consulted to refine the model selection and validation techniques.</p>
+            
+            <a href="References.html" class="button">References</a>
+            <a href="index.html" class="button">Home</a>
+        </div>
+
+        <div class="card" id="team">
+            <h2>👨‍💻 Project Team</h2>
+            <div class="team-section">
+                <div class="team-member">
+                    <h3>Yash Pawar</h3>
+                    <p>SY Computer Engineering</p>
+                    <p>MITAOE</p>
+                </div>
+                <div class="team-member">
+                    <h3>Abhinav Shingote</h3>
+                    <p>SY Computer Engineering</p>
+                    <p>MITAOE</p>
+                </div>
+                <div class="team-member">
+                    <h3>Sanket Sutar</h3>
+                    <p>SY Computer Engineering</p>
+                    <p>MITAOE</p>
+                </div>
+                <div class="team-member">
+                    <h3>Shreyas Chaudhari</h3>
+                    <p>SY Computer Engineering</p>
+                    <p>MITAOE</p>
+                </div>
+            </div>
+            <div class="team-member" style="width: 100%; margin-top: 1.5rem;">
+                <h3>Project Guide</h3>
+                <p>Mr. Sandeep Shiravale Sir</p>
+                <p>Faculty, Computer Engineering Department, MITAOE</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔄 How It Works</h2>
+            <p>The Crop Prediction System utilizes machine learning algorithms to analyze agricultural data and provide recommendations:</p>
+            
+            <ol>
+                <li><strong>Data Input:</strong> Users enter their district, local temperature, annual rainfall, and soil type through the web interface.</li>
+                <li><strong>Data Processing:</strong> The system processes the input data and prepares it for the prediction model.</li>
+                <li><strong>Prediction:</strong> The machine learning model analyzes the data and predicts the most suitable crops for the given conditions.</li>
+                <li><strong>Recommendation:</strong> Results are displayed to the user, showing the best crop options for their specific agricultural conditions.</li>
+            </ol>
+            
+            <a href="http://127.0.0.1:5000" class="button">Try the Prediction Tool</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>MITAOE | Computer Engineering Department</p>
+    </div>
+
+
+</body>
+</html>
